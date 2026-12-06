@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131b2b">
+  <title>SQL Klausurtrainer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Zur Aufgabe springen</a>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Kursnavigation">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">&gt;_</span>
+        <div><strong>SQL Klausurtrainer</strong><small>Datenbanken I + II</small></div>
+      </div>
+      <button class="mobile-toggle" id="mobile-toggle" type="button" aria-expanded="false" aria-controls="course-nav">Vorlesungen öffnen</button>
+      <div class="course-nav" id="course-nav">
+        <div class="sidebar-title">Vorlesungen</div>
+        <nav id="lectures" aria-label="Vorlesungen"></nav>
+        <button class="mode-button" id="exam-mode" type="button" aria-pressed="false">
+          <span class="mode-icon" aria-hidden="true">◎</span>
+          <span><strong>20-Punkte-Training</strong><small>Probeklausur zur Basissyntax</small></span>
+        </button>
+      </div>
+      <div class="progress-panel" aria-live="polite">
+        <div><strong>Lernfortschritt</strong><span id="progress-count">–</span></div>
+        <progress id="progress" max="1" value="0" aria-label="Gelöste Übungen"></progress>
+      </div>
+    </aside>
+
+    <main id="main">
+      <div class="main-inner">
+        <header class="page-header">
+          <div class="context" id="context">Datenbanken I + II</div>
+          <h1 id="page-title">SQL Klausurtrainer</h1>
+          <p id="page-description">Die Übungen werden geladen …</p>
+        </header>
+        <div id="startup-error" class="feedback" data-state="error" hidden role="alert"></div>
+
+        <div id="exam-summary" class="exam-summary" hidden aria-live="polite"></div>
+
+        <section class="task-navigation" id="task-navigation" hidden aria-label="Aufgabenwahl">
+          <div class="task-navigation-label">
+            <label for="task-list" id="task-label">Aufgabe</label>
+            <select id="task-list"></select>
+          </div>
+          <div class="arrows">
+            <button type="button" id="prev" title="Vorherige Aufgabe" aria-label="Vorherige Aufgabe">←</button>
+            <button type="button" id="next" title="Nächste Aufgabe" aria-label="Nächste Aufgabe">→</button>
+          </div>
+        </section>
+
+        <section class="workspace" id="workspace" hidden aria-label="SQL Arbeitsbereich">
+          <div class="work-main">
+            <article class="card task-card">
+              <div class="task-meta">
+                <span class="badge" id="level"></span><span id="sheets"></span>
+              </div>
+              <h2 id="task-title"></h2>
+              <p id="task-prompt"></p>
+            </article>
+
+            <section class="editor-card" aria-label="SQL-Editor">
+              <div class="editor-heading"><label for="sql">Dein SQL</label><span>SQL</span></div>
+              <div class="editor-area">
+                <pre id="line-numbers" aria-hidden="true">1</pre>
+                <textarea id="sql" placeholder="-- Schreib hier dein SQL-Statement" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="editor-controls"></textarea>
+              </div>
+              <div class="editor-footer">
+                <span id="editor-controls">Strg / ⌘ + Enter</span>
+                <button class="run" id="run" type="button"><span aria-hidden="true">▶</span> <span id="run-label">Ausführen &amp; prüfen</span></button>
+              </div>
+            </section>
+
+            <div class="helper-actions" id="helper-actions">
+              <button type="button" class="secondary" id="hint" aria-expanded="false" aria-controls="hint-box">Hinweis</button>
+              <button type="button" class="secondary" id="expected" aria-expanded="false" aria-controls="expected-box">Soll-Ergebnis</button>
+              <button type="button" class="secondary" id="solution" aria-expanded="false" aria-controls="solution-box">Musterlösung</button>
+            </div>
+            <div id="hint-box" class="card helper-box" hidden></div>
+            <div id="expected-box" class="card helper-box" hidden></div>
+            <div id="solution-box" class="card helper-box" hidden></div>
+            <section class="card result-card" id="result-card" hidden aria-label="Ergebnis">
+              <div id="feedback" class="feedback" aria-live="polite"></div>
+              <div id="result-table"></div>
+            </section>
+          </div>
+
+          <aside class="card database-card" aria-labelledby="database-title">
+            <div class="database-heading">
+              <h2 id="database-title">Datenbank</h2>
+              <span>Buchhandlung</span>
+            </div>
+            <div id="schema-controls" class="schema-controls">
+              <button type="button" id="schema-tab" aria-pressed="true">Schema</button>
+              <button type="button" id="rows-tab" aria-pressed="false">Beispieldaten</button>
+            </div>
+            <div id="database-content" aria-live="polite"></div>
+            <p class="database-note">PK = Primärschlüssel · FK = Fremdschlüssel</p>
+          </aside>
+        </section>
+
+        <footer class="page-footer">SQLite lokal · SQL-Syntax angelehnt an die MySQL-Vorlesung</footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
